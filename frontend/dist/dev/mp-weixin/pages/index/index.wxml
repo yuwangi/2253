@@ -1,0 +1,85 @@
+<wxs module="animation">
+
+  var state = null;
+
+  function loop(instance, ownerInstance) {
+    if (!state) state = instance.getState();
+    if (state.autoRotate && !state.isDragging) {
+      state.rotation = (state.rotation || 0) + (state.speed || 1) * 0.3;
+      instance.setStyle({
+        transform: 'rotateY(' + state.rotation + 'deg)'
+      });
+      
+      var currentFloor = Math.floor(state.rotation);
+      if (currentFloor !== state.lastReported && currentFloor % 10 === 0) {
+        ownerInstance.callMethod('onRotationUpdate', { rotation: state.rotation });
+        state.lastReported = currentFloor;
+      }
+      
+      state.timer = instance.requestAnimationFrame(function() {
+        loop(instance, ownerInstance);
+      });
+    } else {
+      state.timer = null;
+    }
+  }
+
+  module.exports = {
+    updateConfig: function(newVal, oldVal, ownerInstance, instance) {
+      if (!state) state = instance.getState();
+      if (!newVal) return;
+      
+      // Handle Reset
+      if (newVal.resetCount !== state.lastResetCount) {
+        state.rotation = 0;
+        state.lastResetCount = newVal.resetCount;
+        instance.setStyle({ transform: 'rotateY(0deg)' });
+      }
+      
+      state.autoRotate = !!newVal.autoRotate;
+      state.speed = newVal.speed || 1;
+      
+      if (state.autoRotate && !state.isDragging && !state.timer) {
+        loop(instance, ownerInstance);
+      }
+    },
+    handleTouchStart: function(e, ownerInstance) {
+      var instance = e.instance;
+      if (!state) state = instance.getState();
+      state.touchStartX = e.touches[0].clientX;
+      state.isDragging = true;
+    },
+    handleTouchMove: function(e, ownerInstance) {
+      var instance = e.instance;
+      if (!state) state = instance.getState();
+      if (!state.isDragging) return;
+      
+      var clientX = e.touches[0].clientX;
+      var deltaX = clientX - state.touchStartX;
+      state.rotation = (state.rotation || 0) + deltaX * 0.3;
+      state.touchStartX = clientX;
+      
+      instance.setStyle({
+        transform: 'rotateY(' + state.rotation + 'deg)'
+      });
+    },
+    handleTouchEnd: function(e, ownerInstance) {
+      var instance = e.instance;
+      if (!state) state = instance.getState();
+      state.isDragging = false;
+      if (state.autoRotate && !state.timer) {
+        loop(instance, ownerInstance);
+      }
+    },
+    handleTouchCancel: function(e, ownerInstance) {
+      var instance = e.instance;
+      if (!state) state = instance.getState();
+      state.isDragging = false;
+      if (state.autoRotate && !state.timer) {
+        loop(instance, ownerInstance);
+      }
+    }
+  }
+
+</wxs>
+<view class="index-page data-v-83a5a03c"><toast wx:if="{{b}}" class="data-v-83a5a03c" bindclose="{{a}}" u-i="83a5a03c-0" bind:__l="__l" u-p="{{b}}"/><loading wx:if="{{c}}" class="data-v-83a5a03c" u-i="83a5a03c-1" bind:__l="__l" u-p="{{c}}"/><photo-preview wx:if="{{e}}" class="data-v-83a5a03c" bindclose="{{d}}" u-i="83a5a03c-2" bind:__l="__l" u-p="{{e}}"/><nav-bar wx:if="{{f}}" class="data-v-83a5a03c" u-i="83a5a03c-3" bind:__l="__l" u-p="{{f}}"/><view class="subtitle-row data-v-83a5a03c"><view class="dot data-v-83a5a03c"></view><text class="subtitle data-v-83a5a03c">{{g}} 张照片</text><view class="dot data-v-83a5a03c"></view><text class="subtitle data-v-83a5a03c">{{h}} ({{i}}°)</text></view><view class="wall-section data-v-83a5a03c"><view class="photo-wall-3d data-v-83a5a03c" config="{{k}}" change:config="{{animation.updateConfig}}" bindtouchstart="{{animation.handleTouchStart}}" bindtouchmove="{{animation.handleTouchMove}}" bindtouchend="{{animation.handleTouchEnd}}" bindtouchcancel="{{animation.handleTouchCancel}}"><view wx:for="{{j}}" wx:for-item="photo" wx:key="d" class="photo-card-3d data-v-83a5a03c" style="{{photo.e}}" bindtap="{{photo.f}}"><image src="{{photo.a}}" mode="aspectFill" class="photo-img-3d data-v-83a5a03c" style="{{'filter:' + photo.b}}"/><view class="photo-label data-v-83a5a03c"><text class="label-text data-v-83a5a03c">{{photo.c}}</text></view></view></view><view wx:if="{{l}}" class="empty-wall data-v-83a5a03c"><text class="empty-title data-v-83a5a03c">暂无照片</text><text class="empty-hint data-v-83a5a03c">请前往图库添加照片</text></view></view><view class="control-section data-v-83a5a03c"><view class="control-bar data-v-83a5a03c"><button class="ctrl-btn data-v-83a5a03c" bindtap="{{m}}"><text class="btn-label data-v-83a5a03c">重置</text></button><button class="ctrl-btn primary data-v-83a5a03c" bindtap="{{o}}"><text class="btn-label data-v-83a5a03c">{{n}}</text></button><button class="ctrl-btn data-v-83a5a03c" bindtap="{{p}}"><text class="btn-label data-v-83a5a03c">速度</text></button></view></view></view>

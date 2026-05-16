@@ -1,0 +1,61 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "@/components/$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "3D照片墙",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/gallery/gallery",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "图库",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/edit/edit",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "编辑照片",
+        "enablePullDownRefresh": false
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "3D照片墙",
+    "backgroundColor": "#fafafa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a1a1a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "fontSize": "14px",
+    "height": "50px",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "3D墙",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "图库",
+        "iconPath": "static/tabbar/gallery.png",
+        "selectedIconPath": "static/tabbar/gallery-active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "编辑照片",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "toast": "../../components/Toast",
+    "loading": "../../components/Loading",
+    "nav-bar": "../../components/NavBar"
+  }
+}

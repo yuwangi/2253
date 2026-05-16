@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "图库",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "toast": "../../components/Toast",
+    "confirm": "../../components/Confirm",
+    "loading": "../../components/Loading",
+    "nav-bar": "../../components/NavBar",
+    "photo-preview": "../../components/PhotoPreview"
+  }
+}

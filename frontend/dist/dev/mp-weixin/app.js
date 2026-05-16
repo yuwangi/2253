@@ -1,0 +1,1 @@
+"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const e=require("./common/vendor.js"),t=require("./store/index.js");Math;const o={__name:"App",setup:t=>(e.onLaunch(()=>{}),e.onShow(()=>{}),(e,t)=>({}))};function r(){const r=e.createSSRApp(o);return r.use(t.store),{app:r}}r().app.mount("#app"),exports.createApp=r;

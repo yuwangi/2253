@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "3D照片墙",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "toast": "../../components/Toast",
+    "loading": "../../components/Loading",
+    "nav-bar": "../../components/NavBar",
+    "photo-preview": "../../components/PhotoPreview"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "3D照片墙",
+  "appid": "__UNI__3D_PHOTO_WALL",
+  "description": "一个现代化的3D照片墙应用，支持照片展示和编辑",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "title": "3D照片墙",
+    "template": "index.html",
+    "router": {
+      "mode": "hash",
+      "base": "./"
+    },
+    "optimization": {
+      "treeShaking": {
+        "enable": true
+      }
+    },
+    "devServer": {
+      "port": 3000,
+      "https": false
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  }
+}
